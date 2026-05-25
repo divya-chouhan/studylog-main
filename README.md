@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # StudyLog
 
 A personal blogging platform for publishing study material. Built with the MERN stack.
@@ -259,3 +260,6 @@ If the admin password is lost:
 | dompurify | ^3.0.6 | Apache-2.0 |
 | tailwindcss | ^3.3.6 | MIT |
 | vite | ^5.0.0 | MIT |
+=======
+# studylog-main
+>>>>>>> 642287cac5eb0d9f0d859ed756f22b724295ee6b
