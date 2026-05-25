@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    overflow-x: hidden;
+    background-image:
+      linear-gradient(115deg, rgba(15, 102, 84, 0.025), transparent 42%),
+      linear-gradient(#fffef7, #fffef7);
+  }
+
+  h1, h2, h3, h4 { @apply font-serif; }
+}
+
+.public-shell {
+  @apply min-h-screen text-ink;
+}
+
+.paper-panel {
+  @apply bg-paper border border-line rounded-xl;
+}
+
+.publication-card {
+  @apply bg-paper border border-line rounded-xl transition-all;
+}
+
+.publication-card:hover {
+  @apply border-accent/40 -translate-y-0.5 shadow-sm;
+}
+
+.topic-chip {
+  @apply inline-flex items-center bg-panel border border-line text-muted px-2.5 py-1 rounded-full transition-colors;
+}
+
+.topic-chip:hover {
+  @apply border-accent/30 text-accent bg-accent-muted;
+}
+
+.editor-divider-button {
+  @apply -mt-3 mb-6 text-xs px-3 py-2 border border-line rounded-lg text-muted hover:text-accent hover:border-accent/40 transition-colors;
+}
+
+/* Quill editor overrides */
+.ql-toolbar.ql-snow {
+  @apply bg-panel border-line rounded-t-lg;
+}
+
+.ql-container.ql-snow {
+  @apply bg-paper border-line rounded-b-lg text-ink;
+  min-height: 320px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1rem;
+}
+
+.ql-snow .ql-stroke { stroke: #61746d; }
+.ql-snow .ql-fill { fill: #61746d; }
+.ql-snow .ql-picker-label { color: #61746d; }
+.ql-snow .ql-picker-options { @apply bg-paper border-line; }
+.ql-snow .ql-picker-item:hover,
+.ql-snow .ql-picker-item.ql-selected { color: #0f6654; }
+.ql-snow .ql-active .ql-stroke { stroke: #0f6654; }
+.ql-snow .ql-active .ql-fill { fill: #0f6654; }
+.ql-editor.ql-blank::before { color: #8a9b94; font-style: normal; }
+
+/* Article typography */
+.post-body h2 { @apply text-2xl font-serif font-semibold text-ink mt-8 mb-3; }
+.post-body h3 { @apply text-xl font-serif font-semibold text-ink mt-6 mb-2; }
+.post-body p { @apply text-muted leading-relaxed mb-4; }
+.post-body ul { @apply list-disc list-inside text-muted mb-4 space-y-1; }
+.post-body ol { @apply list-decimal list-inside text-muted mb-4 space-y-1; }
+.post-body blockquote {
+  @apply border-l-4 border-accent pl-4 italic text-muted my-4;
+}
+.post-body pre {
+  @apply bg-panel border border-line rounded-lg p-4 overflow-x-auto mb-4;
+}
+.post-body code {
+  @apply font-mono text-accent text-sm bg-panel px-1.5 py-0.5 rounded;
+}
+.post-body pre code { @apply bg-transparent p-0; }
+.post-body a { @apply text-accent hover:underline; }
+.post-body img { @apply rounded-lg max-w-full my-4; }
+.post-body hr { @apply border-line my-6; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f7f5ec; }
+::-webkit-scrollbar-thumb { background: #c7d0c8; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #9baea4; }
